@@ -28,6 +28,10 @@ Email subscriptions are handled through Follow.it.
 
 If you subscribe by email, Follow.it may collect and process your email address so it can deliver new posts to you. Your subscription is managed by Follow.it, not by a custom account system on this site.
 
+## Direct Email
+
+If you contact Blackthorn Field Notes by email, information you choose to share is received through the email service and may be used to respond to your inquiry. General correspondence and editorial inquiries have dedicated public addresses. Please avoid sending sensitive or confidential information without first arranging an appropriate method of communication. Email does not guarantee a response.
+
 ## Contact Form
 
 The contact form is hosted through Tally.
