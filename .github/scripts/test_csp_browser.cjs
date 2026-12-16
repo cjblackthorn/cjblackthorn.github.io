@@ -50,7 +50,7 @@ async function test(browser, mobile) {
     const offenders = [...template.content.querySelectorAll("*")].filter(el =>
       [...el.attributes].some(a => a.name === "style" || a.name.startsWith("on")) ||
       (el.tagName === "SCRIPT" && !el.hasAttribute("src") && !["application/ld+json", "application/json"].includes(el.getAttribute("type"))));
-    return offenders.length ? [path + ": " + offenders.length] : [];
+    return offenders.map(el => path + ": " + el.tagName + " " + [...el.attributes].filter(a => a.name === "style" || a.name.startsWith("on")).map(a => a.name).join(",") + (el.tagName === "SCRIPT" ? " inline script" : ""));
   }), generated);
   assert.ok(generated.length > 15, "Expected all generated Field Notes pages");
   assert.deepEqual(staticIssues, []);
