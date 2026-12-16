@@ -66,7 +66,7 @@ async function test(browser, mobile) {
   assert.equal(await page.locator("body.large-text.high-contrast").count(), 1);
   await page.locator("[data-read-page]").click();
   await page.locator("[data-stop-reading]").click();
-  assert.ok(await page.evaluate(() => window.__speech.some(call => call[0] === "speak" && call[1].length > 0 && call[2] === 0.95) && window.__speech.at(-1)[0] === "cancel"));
+  assert.ok(await page.evaluate(() => window.__speech.some(call => call[0] === "speak" && call[1].length > 0 && Math.abs(call[2] - 0.95) < 0.0001) && window.__speech.at(-1)[0] === "cancel"));
   const form = page.locator("form").filter({ has: page.locator('input[type="email"]') });
   assert.equal(await form.count(), 1);
   assert.equal(new URL(await form.getAttribute("action")).origin, "https://api.follow.it");
