@@ -580,3 +580,6 @@ body.high-contrast .followit--follow-form-container .preview-submit-button butto
     margin: 0.75in;
   }
 }
+
+/* Preserve source-reference anchor offsets below the sticky navigation. */
+.citation-anchor { scroll-margin-top: 18rem; }

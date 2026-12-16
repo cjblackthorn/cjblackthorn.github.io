@@ -29,7 +29,7 @@ layout: default
     <figure class="post-hero">
       <img
         src="{{ page.image | relative_url }}"
-        alt="{{ page.title }}"
+        alt="{{ page.title | escape }}"
         {% if page.image_width and page.image_height %}
           width="{{ page.image_width }}"
           height="{{ page.image_height }}"

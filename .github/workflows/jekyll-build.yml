@@ -37,3 +37,25 @@ jobs:
           bundle exec htmlproofer ./_site \
             --disable-external \
             --allow-hash-href
+
+      - name: Setup Node for local browser regression
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Install pinned browser QA runner outside site source
+        run: |
+          npm install --prefix /tmp/field-csp-test --no-save --no-audit --no-fund playwright@1.65.0
+          /tmp/field-csp-test/node_modules/.bin/playwright install chromium
+
+      - name: Test generated site under a local-only enforced CSP
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check assets/js/display-tools.js
+          node --check .github/scripts/test_csp_browser.cjs
+          python3 -m http.server 4173 --directory _site --bind 127.0.0.1 >/tmp/field-csp-test.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          sleep 2
+          NODE_PATH=/tmp/field-csp-test/node_modules node .github/scripts/test_csp_browser.cjs
