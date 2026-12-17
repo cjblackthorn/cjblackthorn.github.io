@@ -5,6 +5,8 @@ lang: en
 url: "https://blackthornfieldnotes.ink"
 baseurl: ""
 timezone: America/Los_Angeles
+contact_email: contact@blackthornfieldnotes.ink
+editorial_email: editor@blackthornfieldnotes.ink
 
 show_excerpts: true
 

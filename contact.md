@@ -13,9 +13,15 @@ I welcome thoughtful reader notes, accessibility feedback, site or security conc
 
 ## General Reader Notes
 
-Reader notes are welcome through the contact form.
+Reader notes are welcome by email at [{{ site.contact_email }}](mailto:{{ site.contact_email }}) or through the existing contact form.
 
 This is a free contact option for brief, respectful messages about the writing, the site, accessibility issues, or general feedback. A reply is not guaranteed.
+
+## Editorial and Publishing Inquiries
+
+For publication requests, interviews, permissions, or writing collaborations, email [{{ site.editorial_email }}](mailto:{{ site.editorial_email }}).
+
+Please do not send sensitive information without arranging an appropriate method of communication first.
 
 ## Supporter / Community Access
 

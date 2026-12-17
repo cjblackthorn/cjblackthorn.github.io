@@ -74,7 +74,7 @@ If any interactive element becomes difficult to reach, see, or operate with a ke
 
 ## Reporting Accessibility Issues
 
-If something on the site is difficult to read, navigate, listen to, click, tap, or understand, you can report it through the contact form.
+If something on the site is difficult to read, navigate, listen to, click, tap, or understand, you can report it by email at [{{ site.contact_email }}](mailto:{{ site.contact_email }}) or through the contact form.
 
 Please include the page URL if possible and describe what happened.
 
