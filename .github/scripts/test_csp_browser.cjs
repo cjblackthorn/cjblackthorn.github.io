@@ -77,9 +77,16 @@ async function test(browser, mobile) {
   await result.waitFor({ state: "visible" });
   const href = await result.getAttribute("href");
   assert.ok(href.startsWith("/") && !href.startsWith("//"));
-  await result.click();
+  // Search navigation can finish before display-tools.js restores reader preferences.
+  // Require the intended destination and both restored classes; never accept the old page.
+  await Promise.all([
+    page.waitForURL(new URL(href, ORIGIN).href, { waitUntil: "domcontentloaded", timeout: 5000 }),
+    result.click()
+  ]);
+  await page.locator("body.large-text.high-contrast").waitFor({ state: "attached", timeout: 5000 });
   assert.equal(await page.locator("body.large-text.high-contrast").count(), 1);
   assert.equal(await page.locator("[data-large-text-toggle]").getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator("[data-high-contrast-toggle]").getAttribute("aria-pressed"), "true");
   const anchor = page.locator(".citation-anchor");
   assert.equal(await anchor.count(), 15);
   for (const value of await anchor.evaluateAll(nodes => nodes.map(el => [getComputedStyle(el).scrollMarginTop, parseFloat(getComputedStyle(document.documentElement).fontSize) * 18 + "px"]))) assert.equal(value[0], value[1]);
